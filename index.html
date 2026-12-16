@@ -3,460 +3,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Gia Sư</title>
-    <!-- NHÚNG THƯ VIỆN ICON FONT AWESOME -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>SocialMedia - Dịch Vụ MXH & Mở Khóa Tài Khoản</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <style>
-        /* Thiết lập cơ bản */
         :root {
-            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            --dark-text: #1f2937;
-            --light-text: #f9fafb;
-            --gray-text: #4b5563;
-            --bg-color: #e5e7eb;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --primary-color: #007bff;
+            --unlock-color: #dc3545; /* Màu đỏ cho dịch vụ mở khóa */
+            --dark-color: #343a40;
+            --light-bg: #f8f9fa;
         }
 
         body {
-            background-color: var(--bg-color);
-            display: flex;
-            justify-content: center;
-            padding: 40px 20px;
-            color: var(--dark-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #fff;
+            scroll-behavior: smooth;
         }
 
-        /* Khung CV chính */
-        .cv-wrapper {
+        /* Header */
+        header {
+            background: #fff;
+            padding: 1rem 5%;
             display: flex;
-            max-width: 1000px;
-            width: 100%;
-            background: #ffffff;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-        /* Cột bên trái (Sidebar) */
-        .sidebar {
-            width: 35%;
-            background: var(--primary-gradient);
-            color: var(--light-text);
-            padding: 50px 30px;
-            display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
-  
-        .avatar-container {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            padding: 5px;
-            background: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
-            transition: transform 0.3s ease;
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .avatar-container:hover {
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--primary-color); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 2.8rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; }
+
+        .btn-main {
+            background: #ffc107;
+            color: #212529;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-main:hover {
+            background: #e0a800;
             transform: scale(1.05);
         }
-        .avatar-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #ffffff;
+
+        /* Container & Titles */
+        .container { padding: 80px 5%; text-align: center; }
+        
+        h2.section-title {
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
         }
 
-        .name {
-            font-size: 2em;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-align: center;
-            margin-bottom: 5px;
-            font-weight: 800;
-        }
-
-        .job-title {
-            font-size: 1.1em;
-            color: #c4b5fd;
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: 500;
-            letter-spacing: 1px;
-        }
-
-        .contact-list, .skill-list {
-            width: 100%;
-            margin-bottom: 30px;
-        }
-
-        .sidebar-title {
-            font-size: 1.2em;
-            border-bottom: 2px solid rgba(255,255,255,0.3);
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .contact-list div {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.95em;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .skill-tag {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.85em;
-            backdrop-filter: blur(5px);
-            transition: background 0.3s;
-        }
-        .skill-tag:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .main-content {
-            width: 65%;
-            padding: 50px 40px;
-            background: #ffffff;
-        }
-
-        .section-header {
-            font-size: 1.6em;
-            color: #4f46e5;
-            font-weight: 700;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .section-header::before {
+        h2.section-title::after {
             content: '';
-            display: block;
-            width: 30px;
+            width: 60px;
             height: 4px;
-            background: var(--primary-gradient);
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
             border-radius: 2px;
         }
 
-        .intro-text {
-            color: var(--gray-text);
-            line-height: 1.8;
-            margin-bottom: 40px;
-            font-size: 1.05em;
+        /* Service Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        .timeline-item {
-            position: relative;
-            padding-left: 30px;
-            margin-bottom: 30px;
-            border-left: 2px solid #e5e7eb;
-            transition: transform 0.3s ease;
-        }
-        .timeline-item:hover {
-            transform: translateX(5px);
-            border-left-color: #7c3aed;
-        }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -8px;
-            top: 0;
-            width: 14px;
-            height: 14px;
-            background: #ffffff;
-            border: 3px solid #7c3aed;
-            border-radius: 50%;
-            transition: background 0.3s;
-        }
-        .timeline-item:hover::before {
-            background: #7c3aed;
-        }
-
-        .timeline-date {
-            font-size: 0.9em;
-            color: #7c3aed;
-            font-weight: 600;
-            margin-bottom: 5px;
-            display: block;
-        }
-        .timeline-title {
-            font-size: 1.25em;
-            color: var(--dark-text);
-            margin-bottom: 5px;
-        }
-        .timeline-subtitle {
-            font-size: 1em;
-            color: var(--gray-text);
-            font-style: italic;
-            margin-bottom: 10px;
-        }
-        .timeline-desc {
-            color: var(--gray-text);
-            padding-left: 15px;
-            line-height: 1.6;
-        }
-        .timeline-desc li {
-            margin-bottom: 8px;
-        }
-
-
-        .social-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            z-index: 9999;
-        }
-
-        .btn-float {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-decoration: none;
-            font-size: 24px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-        }
-
-        .btn-facebook { background: #1877f2; }
-        .btn-messenger { background: #0084ff; }
-        .btn-zalo { background: #0068ff; }
-        .btn-telegram { background: #229ed9; }
-
-        .btn-float:hover {
-            transform: scale(1.1) translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-        }
-
-        /* Nhãn chữ ẩn hiện khi di chuột */
-        .btn-float span {
-            position: absolute;
-            right: 65px;
-            background: #1f2937;
-            color: white;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            white-space: nowrap;
-            opacity: 0;
+        .card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 15px;
             transition: 0.3s;
-            pointer-events: none;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .btn-float:hover span {
-            opacity: 1;
-            right: 70px;
+            border: 1px solid #eee;
         }
 
-        /* Hiệu ứng nhấp nháy nhẹ gây chú ý định kỳ */
-        @keyframes floatPulse {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-            100% { transform: translateY(0); }
-        }
-        .social-float {
-            animation: floatPulse 4s infinite ease-in-out;
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
         }
 
-        /* Responsive cho điện thoại */
-        @media (max-width: 800px) {
-            .cv-wrapper {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-                padding: 40px 20px;
-            }
-            .main-content {
-                width: 100%;
-                padding: 30px 20px;
-            }
-            .social-float {
-                bottom: 20px;
-                right: 20px;
-                gap: 10px;
-            }
-            .btn-float {
-                width: 48px;
-                height: 48px;
-                font-size: 20px;
-            }
-            .btn-float span {
-                display: none; /* Ẩn nhãn trên mobile để đỡ vướng */
-            }
+        .card i { font-size: 50px; margin-bottom: 20px; transition: 0.3s; }
+        
+        /* Colors for Icons */
+        .icon-fb { color: #1877F2; }
+        .icon-tt { color: #010101; }
+        .icon-ins { color: #E4405F; }
+        .icon-unlock { color: var(--unlock-color); }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: #6c757d; font-size: 0.95rem; }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
         }
     </style>
 </head>
 <body>
 
-<div class="cv-wrapper">
-    
-    <div class="sidebar">
-        <div class="avatar-container">
-            <img src="https://sf-static.upanhlaylink.com/img/image_2026060441d19a9fffa75452ad90fb5abbde3edb.jpg" alt="Ảnh đại diện">
-        </div>
-
-        <h1 class="name">Võ Tấn Nhân</h1>
-        <h2 class="job-title">Gia sư Toán & Vật Lý</h2>
-
-        <div class="contact-list">
-            <h3 class="sidebar-title">Liên hệ</h3>
-            <div>📞 0348.026.731</div>
-            <div>✉️ votannhan8@gmail.com</div>
-            <div>📍 Thủ Đức, TP. Hồ Chí Minh</div>
+    <header>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-share-nodes"></i> SocialMedia
+        </a>
+        <nav>
+            <a href="#dich-vu">Tương Tác</a>
+            <a href="#mo-khoa">Mở Khóa</a>
             
-        </div>
+        </nav>
+    </header>
 
-        <div class="skill-list">
-            <h3 class="sidebar-title">Môn Giảng Dạy</h3>
-            <div class="skill-tags">
-                <span class="skill-tag">Toán Cấp 1</span>
-                <span class="skill-tag">Toán Cấp 2</span>
-                <span class="skill-tag">Toán Lớp 10,11,12</span>
-                <span class="skill-tag">Vật Lý Cấp 2,3</span>
-                
-                
-            </div>
-        </div>
+    <section class="hero">
+        <h1>Hệ Thống SocialMedia Chuyên Nghiệp</h1>
+        <p>Cung cấp giải pháp tăng tương tác và hỗ trợ khôi phục tài khoản bị khóa nhanh chóng.</p>
         
-        <div class="skill-list">
-            <h3 class="sidebar-title">Kỹ Năng Mềm</h3>
-            <div class="skill-tags">
-                <span class="skill-tag">Truyền đạt dễ hiểu</span>
-                <span class="skill-tag">Quản lý thời gian tốt</span>
-                <span class="skill-tag">Nghiêm túc trong công việc</span>
+        <a href="https://www.facebook.com/nhan.votan.395" target="_blank" class="btn-main">
+            <i class="fa-brands fa-facebook-messenger"></i> Bắt Đầu Ngay
+        </a>
+    </section>
+
+    <div class="container" id="dich-vu">
+        <h2 class="section-title">Dịch Vụ Tương Tác</h2>
+        <div class="service-grid">
+            <div class="card">
+                <i class="fa-brands fa-facebook icon-fb"></i>
+                <h3>Facebook</h3>
+                <p>Tăng Like, Follow, Thành viên nhóm, Chia sẻ và Mắt xem Livestream cực nhanh.</p>
+            </div>
+            <div class="card">
+                <i class="fa-brands fa-tiktok icon-tt"></i>
+                <h3>TikTok</h3>
+                <p>Tăng tym, follow, đẩy xu hướng video và tăng mắt xem live giúp kênh phát triển.</p>
+            </div>
+            <div class="card">
+                <i class="fa-brands fa-instagram icon-ins"></i>
+                <h3>Instagram</h3>
+                <p>Tăng tym, follow thực giúp tài khoản uy tín hơn.</p>
             </div>
         </div>
     </div>
 
-    <div class="main-content">
-        
-        <h2 class="section-header">Phương Châm Giảng Dạy</h2>
-        <p class="intro-text">
-            Là một gia sư với tư duy giáo dục hiện đại, không chỉ cung cấp kiến thức mà còn rèn luyện phương pháp tự học cho học sinh. Khắc phục triệt để tình trạng học vẹt, giúp các em học sinh trung bình - khá lấy lại căn bản và tự tin bứt phá trong các kỳ thi quan trọng.
-        </p>
-
-
-        
-        <h2 class="section-header">Học Vấn</h2>
-
-
-        <div class="timeline-item">
-            <span class="timeline-date">2012 - 2017</span>
-            
-            <ul class="timeline-desc">
-                <li>Đạt giải Olympic Toán, Tiếng Anh cấp tỉnh từ lớp 1 - lớp 4</li>
-                <li>Đạt giải Olympic Toán Quốc Gia lớp 5 </li>
-            </ul>
+    <div class="container" id="mo-khoa" style="background-color: var(--light-bg);">
+        <h2 class="section-title" style="color: var(--unlock-color);">Dịch Vụ Mở Khóa (Unlock)</h2>
+        <div class="service-grid" style="margin-top: 20px;">
+            <div class="card">
+                <i class="fa-solid fa-lock-open icon-unlock"></i>
+                <h3>Mở Khóa Facebook</h3>
+                <p>Hỗ trợ lấy lại tài khoản bị khóa 180 ngày, két sắt tím, bị Hack, đổi mail, trình tạo mã hoặc vô hiệu hóa, lên tick xanh...</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-shield-heart icon-unlock"></i>
+                <h3>Mở Khóa TikTok</h3>
+                <p>Khôi phục tài khoản bị đình chỉ, vi phạm chính sách hoặc cấm livestream,...</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-user-shield icon-unlock"></i>
+                <h3>Bảo Mật Tài Khoản</h3>
+                <p>Dịch vụ chống Hack, cài đặt bảo mật 2 lớp và bảo vệ bản quyền nội dung,....</p>
+            </div>
         </div>
-
-
-       
-        <div class="timeline-item">
-            <span class="timeline-date">2017 - 2021</span>
-            
-            <ul class="timeline-desc">
-                <li>Đạt giải thi học sinh giỏi Toán lớp 6, lớp 7, lớp 8</li>
-                <li>Đạt giải thi học sinh giỏi Vật Lý lớp 9  </li>
-            </ul>
-        </div>
-
-
-        <div class="timeline-item">
-            <span class="timeline-date">2021 - 2024</span>
-            
-            <ul class="timeline-desc">
-                <li>Toán, Vật lý đều trên 9.0</li>
-                <li>Đạt giải sáng tạo khoa học kĩ thuật </li>
-            </ul>
-        </div>
-
-
-
-        <div class="timeline-item">
-            <span class="timeline-date">2024 - Hiện tại</span>
-            <h3 class="timeline-title">Đại học Khoa Học Tự Nhiên - ĐHQG TP.HCM</h3>
-            <div class="timeline-subtitle">Sinh viên năm 3 ngành Điện Tử Viễn Thông - Thiết Kế Vi Mạch</div>
-            <ul class="timeline-desc">
-                <li>Các môn liên quan đến Toán, Vật lý đều đạt trên 9.0.</li>
-                <li>Tham gia các cuộc thi Khoa Học Kỹ Thuật.</li>
-                
-            </ul>
-        </div>
-
-        <h2 class="section-header">Kinh Nghiệm Giảng Dạy</h2>
-        
-        <div class="timeline-item">
-            <span class="timeline-date">Tháng 8/2024 - Hiện tại</span>
-            <h3 class="timeline-title">Gia sư Độc lập (1 Kèm 1)</h3>
-            <div class="timeline-subtitle">Dạy kèm Toán & Vật Lý</div>
-            <ul class="timeline-desc">
-                <li>Thiết kế lộ trình học cá nhân hóa cho hơn 20 học sinh từ lớp 6 đến lớp 11.</li>
-                <li>Giúp đở nhiều học sinh mất gốc nắm chắc lại cơ bản</li>
-                <li>Kèm cặp thành công 2 học sinh đỗ vào trường THPT chuyên Lê Khiết Quảng Ngãi với điểm Toán > 8.5.</li>
-                <li>Sử dụng sơ đồ tư duy để dạy và bài tập (Quizizz, Kahoot) để học sinh không nhàm chán.</li>
-                <li>Luôn hổ trợ các bài tập khó 24/7 qua Zalo </li>
-            </ul>
-        </div>
-
-        
-
     </div>
 
-</div>
-
-
-<div class="social-float">
-    
-    <a href="https://www.facebook.com/nhan.votan.395" target="_blank" class="btn-float btn-facebook">
-        <i class="fa-brands fa-facebook"></i>
-        <span>Facebook</span>
-    </a>
-
-
-    <a href="https://m.me/nhan.votan.395" target="_blank" class="btn-float btn-messenger">
-        <i class="fa-brands fa-facebook-messenger"></i>
-        <span>Messenger</span>
-    </a>
-
-
-    <a href="https://zalo.me/0392733577" target="_blank" class="btn-float btn-zalo">
-        <i class="fa-solid fa-comment-dots"></i>
-        <span>Zalo</span>
-    </a>
-
-    <!-- Nút Telegram (Thay 'your_username' thành tên tài khoản Telegram của bạn) -->
-    <a href="https://t.me/kyretia" target="_blank" class="btn-float btn-telegram">
-        <i class="fa-brands fa-telegram"></i>
-        <span>Telegram</span>
-    </a>
-</div>
+    <footer id="ve-chung-toi">
+        <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 10px;">SocialMedia</p>
+        <p>Uy tín - Tốc độ - Bảo mật thông tin khách hàng tuyệt đối.</p>
+        <div style="margin: 20px 0;">
+            <a href="#" style="color: #ccc; margin: 0 10px; text-decoration: none;">Điều khoản</a> | 
+            <a href="#" style="color: #ccc; margin: 0 10px; text-decoration: none;">Hỗ trợ</a>
+        </div>
+        <p style="opacity: 0.6;">&copy; 2026 SocialMedia. Designed by VoTanNhan.</p>
+    </footer>
 
 </body>
 </html>
